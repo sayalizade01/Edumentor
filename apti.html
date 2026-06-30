@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Aptitude Test | Edumentor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="career.html">Career Paths</a></li>
+        <li><a href="scholarship.html">Scholarships</a></li>
+        <li><a href="vocational.html">Training</a></li>
+        <li><a href="exams.html">Exams</a></li>
+        <li><a href="aicourse.html">AI Course Finder</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Career Aptitude Test</h1>
+
+    <div class="quiz-section">
+      <p><strong>1.</strong> Which type of subject do you enjoy the most?</p>
+      <select id="q1">
+        <option value="science">Science</option>
+        <option value="commerce">Commerce</option>
+        <option value="arts">Arts</option>
+      </select>
+
+      <p><strong>2.</strong> What kind of work do you prefer?</p>
+      <select id="q2">
+        <option value="technical">Technical or Logical Work</option>
+        <option value="creative">Creative or Designing Work</option>
+        <option value="management">Organizing and Managing Work</option>
+      </select>
+
+      <p><strong>3.</strong> Where do you see yourself in the future?</p>
+      <select id="q3">
+        <option value="lab">In a Lab / Research</option>
+        <option value="office">In an Office</option>
+        <option value="field">On Field or Public Service</option>
+      </select>
+
+      <button onclick="showResult()">Submit</button>
+    </div>
+
+    <div class="result-section" id="result" style="display:none;">
+      <h2>Your Suggested Career Path:</h2>
+      <p id="outputText"></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Edumentor | Career Guidance for Rural India</p>
+  </footer>
+
+  <script>
+    function showResult() {
+      const q1 = document.getElementById("q1").value;
+      const q2 = document.getElementById("q2").value;
+      const q3 = document.getElementById("q3").value;
+
+      let result = "";
+
+      if (q1 === "science" && q2 === "technical") {
+        result = "You might excel in Engineering, IT, or Medical fields.";
+      } else if (q1 === "commerce" && q2 === "management") {
+        result = "You could pursue Business Administration, CA, or Banking.";
+      } else if (q1 === "arts" && q2 === "creative") {
+        result = "You seem suited for Arts, Design, or Media fields.";
+      } else {
+        result = "You have diverse interests! Explore mixed career options.";
+      }
+
+      document.getElementById("outputText").textContent = result;
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

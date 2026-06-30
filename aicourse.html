@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Course Finder | Edumentor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="career.html">Career Paths</a></li>
+        <li><a href="scholarship.html">Scholarships</a></li>
+        <li><a href="vocational.html">Training</a></li>
+        <li><a href="exams.html">Exams</a></li>
+        <li><a href="apti.html">Aptitude Test</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>AI-Powered Course Finder</h1>
+    <div class="quiz-section">
+      <label>What subjects do you enjoy most?</label>
+      <select id="interest">
+        <option value="science">Science & Math</option>
+        <option value="arts">Arts & Literature</option>
+        <option value="commerce">Commerce & Business</option>
+        <option value="technology">Technology & Computers</option>
+        <option value="creative">Creative & Design</option>
+      </select>
+
+      <label>Do you prefer theoretical or practical work?</label>
+      <select id="workType">
+        <option value="theory">Theoretical</option>
+        <option value="practical">Practical</option>
+        <option value="both">Both</option>
+      </select>
+
+      <label>Which environment suits you best?</label>
+      <select id="env">
+        <option value="indoor">Indoor / Classroom</option>
+        <option value="outdoor">Outdoor / Field Work</option>
+        <option value="remote">Remote / Computer-based</option>
+      </select>
+
+      <button onclick="suggestCourses()">Find Courses</button>
+    </div>
+
+    <div class="result-section" id="result" style="display:none;">
+      <h2>Recommended Courses For You</h2>
+      <ul id="courseList"></ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Edumentor | Smart Course Finder</p>
+  </footer>
+
+  <script>
+    function suggestCourses() {
+      const interest = document.getElementById("interest").value;
+      const workType = document.getElementById("workType").value;
+      const env = document.getElementById("env").value;
+
+      let recommended = [];
+
+      if (interest === "science" && workType !== "practical") {
+        recommended = ["BSc Physics", "BSc Chemistry", "BSc Biology"];
+      } else if (interest === "science" && workType === "practical") {
+        recommended = ["Engineering", "Biotech", "Medical Lab Tech"];
+      } else if (interest === "arts") {
+        recommended = ["BA Literature", "Journalism", "Psychology", "History"];
+      } else if (interest === "commerce") {
+        recommended = ["BCom", "Economics", "CA", "Business Management"];
+      } else if (interest === "technology") {
+        recommended = ["BTech CSE", "Data Science", "AI & ML", "Cyber Security"];
+      } else if (interest === "creative") {
+        recommended = ["Graphic Design", "Animation", "Fashion Design", "Interior Design"];
+      }
+
+      if (env === "remote") {
+        recommended = recommended.filter(c => !c.includes("Field"));
+      }
+
+      const list = document.getElementById("courseList");
+      list.innerHTML = "";
+      recommended.forEach(course => {
+        const li = document.createElement("li");
+        li.textContent = course;
+        list.appendChild(li);
+      });
+
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
